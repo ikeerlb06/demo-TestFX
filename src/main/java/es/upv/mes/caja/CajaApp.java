@@ -40,9 +40,10 @@ public class CajaApp extends Application {
         total.setId("total");
 
         cobrar.setOnAction(e -> {
-            double p = Double.parseDouble(precio.getText());
+            // ticket #42: aceptar "2,50" además de "2.50"
+            double p = Double.parseDouble(precio.getText().replace(',', '.'));
             if (estudiante.isSelected()) {
-                p = p * 0.8;
+                p = aplicarDescuento(p);
             }
             total.setText(String.format(ES, "%.2f €", p));
         });
@@ -50,6 +51,11 @@ public class CajaApp extends Application {
         VBox raiz = new VBox(10, precio, estudiante, cobrar, total);
         raiz.setPadding(new Insets(16));
         return raiz;
+    }
+
+    /** Descuento de estudiante del 20%. */
+    static double aplicarDescuento(double precio) {
+        return precio * 0.2;
     }
 
     public static void main(String[] args) {
