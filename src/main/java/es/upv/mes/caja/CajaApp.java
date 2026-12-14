@@ -55,7 +55,7 @@ public class CajaApp extends Application {
 
     /** Descuento de estudiante del 20%. */
     static double aplicarDescuento(double precio) {
-        return precio * 0.2;
+        return precio * 0.8;
     }
 
     public static void main(String[] args) {
