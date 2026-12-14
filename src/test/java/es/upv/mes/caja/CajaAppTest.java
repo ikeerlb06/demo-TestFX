@@ -24,7 +24,9 @@ class CajaAppTest {
     @Test
     void cobraElPrecioNormal(FxRobot robot) {
         robot.clickOn("#precio").write("2.50");
+        robot.sleep(700);
         robot.clickOn("#cobrar");
+        robot.sleep(700);
 
         verifyThat("#total", hasText("2,50 €"));
     }
@@ -32,14 +34,18 @@ class CajaAppTest {
     @Test
     void estudiantePagaUn20PorCientoMenos(FxRobot robot) {
         robot.clickOn("#precio").write("2.50");
+        robot.sleep(700);
         robot.clickOn("#estudiante");
+        robot.sleep(700);
         robot.clickOn("#cobrar");
+        robot.sleep(700);
 
         verifyThat("#total", hasText("2,00 €"));
     }
 
     @Test
     void sinPrecioNoSePuedeCobrar(FxRobot robot) {
+        robot.sleep(800);
         verifyThat("#cobrar", isDisabled());
     }
 }
